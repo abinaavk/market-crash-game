@@ -19,7 +19,9 @@ if os.path.exists(ALT_DB_DIR) and os.access(ALT_DB_DIR, os.W_OK):
     DB_PATH = os.path.join(ALT_DB_DIR, 'market_crash.db')
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
-app.secret_key = os.environ.get('SECRET_KEY', 'market-crash-secret-key-change-in-prod')
+app.secret_key = os.environ.get("SECRET_KEY", "")
+if not app.secret_key:
+    raise RuntimeError("Set a private SECRET_KEY before starting")
 app.config['PERMANENT_SESSION_LIFETIME'] = 3600
 
 

@@ -16,7 +16,7 @@ python app.py
 
 Open `http://127.0.0.1:8086`. The app creates its SQLite database on startup. `DATABASE_URL` is a SQLite file path here, not a PostgreSQL URL. The legacy `/opt/extra1_1tb/database/market_crash` directory takes precedence when it exists and is writable. Keep runtime databases private and backed up.
 
-For Docker, set a private `SECRET_KEY` in your environment and run `docker compose up --build`. Do not use the old public signing-key default in a deployed instance.
+For Docker, set a private `SECRET_KEY` in your environment and run `docker compose up --build`. Missing or empty signing keys now stop both direct and Docker startup. Replace the former public signing-key default on existing deployments; this invalidates sessions signed with the old key.
 
 ## Status
 
