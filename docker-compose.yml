@@ -8,6 +8,6 @@ services:
     volumes:
       - .:/app
     environment:
-      - SECRET_KEY=your-secret-key-here
+      - SECRET_KEY=${SECRET_KEY:?Set a private SECRET_KEY before starting}
       - DATABASE_URL=/app/market_crash.db
     restart: always
